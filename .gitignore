@@ -8,3 +8,6 @@ codekit-config.json
 node_modules
 Gemfile.lock
 .sass-cache
+vendor/
+.bundle/
+.jekyll-cache/

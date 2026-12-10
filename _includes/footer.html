@@ -1,1 +1,9 @@
-<span>&copy; {{ site.time | date: '%Y' }} {{ site.owner.name }}. Powered by <a href="http://jekyllrb.com" rel="nofollow">Jekyll</a> using the <a href="https://mademistakes.com/work/hpstr-jekyll-theme/" rel="nofollow">HPSTR Theme</a>.</span>
+<footer class="site-footer mono">
+  <span>© {{ site.time | date: "%Y" }} {{ site.owner.name | downcase }}</span>
+  <span>
+    <a href="https://github.com/{{ site.owner.github }}">github</a> ·
+    <a href="https://www.linkedin.com/in/{{ site.owner.linkedin }}">linkedin</a> ·
+    <a href="https://x.com/{{ site.owner.twitter }}">x</a> ·
+    <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+  </span>
+</footer>

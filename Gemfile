@@ -1,8 +1,13 @@
 source "https://rubygems.org"
 
-gem 'jekyll', '3.9.0'
-gem 'jekyll-sitemap'
-gem 'kramdown-parser-gfm'
-gem 'octopress', '~> 3.0'
-gem 'listen', '~> 3.0.8'
-gem 'webrick'
+# Same Jekyll version and plugins that GitHub Pages uses to build the site.
+gem "github-pages", group: :jekyll_plugins
+
+# Needed to run `jekyll serve` locally on Ruby 3+.
+gem "webrick"
+# Gems removed from Ruby's default set in 3.4+ that Jekyll 3 still loads.
+gem "csv"
+gem "base64"
+gem "bigdecimal"
+gem "logger"
+gem "ostruct"

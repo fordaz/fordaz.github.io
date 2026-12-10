@@ -1,79 +1,85 @@
-title:            fordaz' blog
-description:      Personal Blog of Fermin Ordaz.
+title:            Fermin Ordaz
+description:      Notes on software engineering, distributed systems and machine learning.
+url:              https://fordaz.github.io
+baseurl:          ""
+lang:             en
+timezone:         America/New_York
 disqus_shortname: fordaz
-reading_time:     true
 words_per_minute: 200
-# Your site's domain goes here (eg: //mmistakes.github.io, http://mademistakes.com, etc)
-# When testing locally leave blank or use http://localhost:4000
-url: https://fordaz.github.io/
 
-# Owner/author information
+# Owner/author information (used by the layouts and the feed)
 owner:
-  name:           Fermin Ordaz
-  avatar:         fordaz-headshot-2020.png
-  bio:            "Coder at large, interested in Software Engineering, Distributed Systems, Machine Learning and BJJ."
-  email:          fermin.ordaz@email.com
-  # Social networking links used in footer. Update and remove as you like.
-  twitter:        fermin_ordaz
-  facebook:       
-  github:         fordaz
-  stackexchange:  
-  linkedin:       fordaz
-  instagram:      
-  flickr:         
-  tumblr:         
-  # google plus id, include the '+', eg +mmistakes
-  google_plus:
+  name:     Fermin Ordaz
+  role:     ai software engineer
+  avatar:   fordaz-headshot-2020.png
+  bio:      "Coder at large, interested in Software Engineering, Distributed Systems, Machine Learning and BJJ."
+  email:    fermin.ordaz@email.com
+  twitter:  fermin_ordaz
+  github:   fordaz
+  linkedin: fordaz
 
-# Background image to be tiled on all pages
-background: 
+# Home page hero
+hero:
+  title:    "Fermin Ordaz"
+  subtitle: "I enjoy building <em>AI Systems</em> and <em>Foundational Components</em>."
+  intro:    "Interested in AI, ML, data, platforms and DistSys."
 
-# Analytics and webmaster tools stuff goes here
-google_analytics:   
-google_verify:      
-# https://ssl.bing.com/webmaster/configure/verify/ownership Option 2 content= goes here
-bing_verify:         
+# Top navigation
+navigation:
+  - title: posts
+    url: /posts/
+  - title: tags
+    url: /tags/
+  - title: about
+    url: /about/
+  - title: rss
+    url: /feed.xml
 
-# http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-timezone:    America/New_York
-future:      true
-highlighter: rouge
+# jekyll-seo-tag
+author:
+  name: Fermin Ordaz
+twitter:
+  username: fermin_ordaz
+  card: summary
+logo: /images/fordaz-headshot-2020.png
+social:
+  name: Fermin Ordaz
+  links:
+    - https://github.com/fordaz
+    - https://www.linkedin.com/in/fordaz
+    - https://x.com/fermin_ordaz
+
+permalink: /:categories/:title/
+
 markdown: kramdown
-gems:
-  - jekyll-sitemap
-sass:
-  sass_dir: _sass
-  style: compressed
-
-# https://github.com/mojombo/jekyll/wiki/Permalinks
-permalink:   /:categories/:title/
-
-# Amount of post to show on home page
-paginate: 5
-
+highlighter: rouge
 kramdown:
+  input: GFM
+  hard_wrap: false
   auto_ids: true
   footnote_nr: 1
   entity_output: as_char
   toc_levels: 1..6
-  use_coderay: true
+  syntax_highlighter: rouge
+  math_engine: mathjax
 
-  coderay:
-    coderay_line_numbers: nil
-    coderay_line_numbers_start: 1
-    coderay_tab_width: 4
-    coderay_bold_every: 10
-    coderay_css: class
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
 
-# Octopress
-# Default extensions
-post_ext: md
-page_ext: md
-# Found in _templates/
-post_layout: post
-page_layout: page
-# Format titles with titlecase?
-titlecase: true
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, comments: true }
+  - scope: { path: "" }
+    values: { layout: page }
 
-include: [".htaccess"]
-exclude: ["lib", "config.rb", "Capfile", "config", "Gemfile", "Gemfile.lock", "README.md", "LICENSE", "log", "Rakefile", "Rakefile.rb", "tmp", "less", "*.sublime-project", "*.sublime-workspace", "test", "spec", "Gruntfile.js", "package.json", "node_modules"]
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - .bundle
+  - node_modules
+  - "*.sublime-project"
+  - "*.sublime-workspace"

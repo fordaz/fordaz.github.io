@@ -3,6 +3,7 @@ layout: post
 title: "Is Fail Fast always the way to go?"
 description: "Contrasting Fail Fast and Self Healing principles to increase resiliency in Distributed Systems."
 tags: [distributed systems, design principles, fail fast, automate everything, self healing]
+topic: distributed systems
 comments: true
 ---
 

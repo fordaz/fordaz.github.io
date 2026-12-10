@@ -3,6 +3,7 @@ layout: post
 title: "LlamaIndex Chatbot: Beyond Hello World"
 description: "Going beyond a basic Chabot and be intentional about applying best practices for a more realistic system"
 tags: [chatbot, llamaindex, evals, RAG, vectorindex]
+topic: genai
 comments: true
 ---
 # Building a Chatbot with LlamaIndex : Beyond Hello World
