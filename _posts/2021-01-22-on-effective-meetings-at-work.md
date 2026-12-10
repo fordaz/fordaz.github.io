@@ -3,6 +3,7 @@ layout: post
 title: "On effective meetings at work"
 description: "Practical advise for having productive meetings at work"
 tags: [meetings, productivity, effective teams]
+topic: engineering
 comments: true
 ---
 

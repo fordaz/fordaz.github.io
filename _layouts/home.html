@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<section class="hero">
+  <div>
+    <div class="prompt mono"><b>$</b> whoami</div>
+    <h1>{{ site.hero.title }}</h1>
+    <p class="hero-sub">{{ site.hero.subtitle }}</p>
+    <p>{{ site.hero.intro }}</p>
+    <div class="btns">
+      {% assign latest = site.posts.first %}
+      <a class="btn primary" href="{{ latest.url | relative_url }}">Read the latest →</a>
+      <a class="btn" href="{{ '/posts/' | relative_url }}">All posts</a>
+      <a class="btn" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+  </div>
+  {% include profile.html %}
+</section>
+
+{% assign topics = site.posts | map: "topic" | compact | uniq | sort %}
+<div class="section-head">
+  <h2 class="mono"><b>//</b> recent posts</h2>
+  <div class="filters" role="group" aria-label="Filter posts by topic">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">all</button>
+    {% for t in topics %}<button type="button" class="chip" data-filter="{{ t | slugify }}" aria-pressed="false">{{ t | slugify }}</button>{% endfor %}
+  </div>
+</div>
+
+<div class="grid" id="post-grid">
+  {% for post in site.posts %}
+    {% if forloop.first %}{% include post-card.html post=post featured=true %}{% else %}{% include post-card.html post=post %}{% endif %}
+  {% endfor %}
+</div>
+
+{{ content }}

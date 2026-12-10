@@ -1,32 +1,24 @@
 ---
-layout: post-index
-title: All Posts
-description: "An archive of posts."
-comments: false
+title: All posts
+description: "Everything I've written, newest first."
+prompt: "ls -lt posts/"
 ---
-
-{% for post in site.posts %}
-    {% capture this_year %}{{ post.date | date: "%Y" }}{% endcapture %}
-    {% capture next_year %}{{ post.previous.date | date: "%Y" }}{% endcapture %}
-
-    {% if forloop.first %}
-    <article>
-      <h2 id="{{ this_year }}-ref">{{ this_year }}</h2>
-      <ul>
-    {% endif %}
-
-        <li class="entry-title"><a href="{{ site.url }}{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a></li>
-
-    {% if forloop.last %}
-      </ul>
-    </article>
-    {% else %}
-        {% if this_year != next_year %}
-          </ul>
-        </article>
-        <article>
-          <h2 id="{{ next_year }}-ref" class="year-heading">{{next_year}}</h2>
-          <ul>
-        {% endif %}
-    {% endif %}
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+<div class="archive">
+{% for year in by_year %}
+  <section>
+    <h2 class="mono" id="y{{ year.name }}">{{ year.name }}</h2>
+    <ul>
+    {% for post in year.items %}
+      <li>
+        <time class="mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <p>{{ post.description }}</p>
+        </div>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
 {% endfor %}
+</div>

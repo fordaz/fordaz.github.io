@@ -3,6 +3,7 @@ layout: post
 title: "Synthetic Annotated Documents"
 description: "Full Stack Deep Learning 2021 - Final Project"
 tags: [synthetic data, recurrent neural networks, gru, funsd]
+topic: machine learning
 comments: true
 ---
 ### Motivation

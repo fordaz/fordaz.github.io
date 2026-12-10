@@ -3,6 +3,7 @@ layout: post
 title: "Review of Consistency Models - Part I"
 description: "Highlighting definitions, main properties and examples of some of the Consistency models"
 tags: [distributed systems, consistency models]
+topic: distributed systems
 comments: true
 ---
 

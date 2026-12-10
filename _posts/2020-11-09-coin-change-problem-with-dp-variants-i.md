@@ -3,6 +3,7 @@ layout: post
 title: "Coin Change problem variants (I)"
 description: "Reviewing Dynamic Programming by comparing and contrasting different variantes of the Coin change problem"
 tags: [dynamic programming, coin change problem, algorithm design, programming interviews]
+topic: algorithms
 comments: true
 usemathjax: true
 ---
