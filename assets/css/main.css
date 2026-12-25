@@ -108,6 +108,7 @@ img { max-width: 100%; height: auto; }
 .prose a:hover { border-bottom-style: solid; }
 .prose strong { color: #fff; }
 .prose img { display: block; margin: 24px auto; border-radius: 8px; border: 1px solid var(--line); }
+.prose .mermaid { margin: 24px 0; text-align: center; overflow-x: auto; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose li { margin: .3em 0; }
 .prose li::marker { color: var(--accent); }
