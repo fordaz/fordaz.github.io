@@ -14,3 +14,23 @@
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 {% endif %}
+{% if page.mermaid %}
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  // kramdown/rouge renders ```mermaid as div.language-mermaid > ... > code; swap it for a div mermaid can render
+  document.querySelectorAll(".language-mermaid").forEach((el) => {
+    const box = el.tagName === "CODE" ? el.closest("pre") || el : el;
+    const d = document.createElement("div");
+    d.className = "mermaid";
+    d.textContent = el.textContent;
+    box.replaceWith(d);
+  });
+  mermaid.initialize({
+    startOnLoad: false, theme: "dark",
+    themeVariables: { background: "#0d1117", primaryColor: "#131a24", primaryBorderColor: "#222c3a",
+                      primaryTextColor: "#d8dee9", lineColor: "#8b96a8", clusterBkg: "#0f151e",
+                      clusterBorder: "#222c3a", fontFamily: "IBM Plex Sans, system-ui, sans-serif" },
+  });
+  await mermaid.run({ querySelector: ".mermaid" });
+</script>
+{% endif %}
